@@ -2,6 +2,7 @@ import { createAnthropic } from '@ai-sdk/anthropic';
 import { createOpenAI } from '@ai-sdk/openai';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { generateText, jsonSchema, tool } from 'ai';
+import type { JSONSchema7 } from 'json-schema';
 import type { ToolDefinition } from '../../shared/src/tools.js';
 
 export type { ToolDefinition };
@@ -126,10 +127,10 @@ export function buildToolSet(
   execute: (toolName: string, args: Record<string, unknown>, options: { toolCallId: string }) => Promise<unknown>,
 ) {
   const entries = tools.map((definition) => {
-    const schema = definition.input_schema || {
+    const schema: JSONSchema7 = (definition.input_schema || {
       type: 'object',
       properties: {},
-    };
+    }) as JSONSchema7;
     return [
       definition.name,
       tool({
